@@ -18,6 +18,7 @@ public class PlayerShip : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
         {
             GameObject bullet = Instantiate(bullets, transform.position + new Vector3 (0.0f,0.05f,0.0f), transform.rotation);
+            GetComponent<AudioSource>().Play();
         }
 
         if (Input.GetKey(KeyCode.A))
@@ -51,7 +52,7 @@ public class PlayerShip : MonoBehaviour
     {
         if (collisionInfo.gameObject.CompareTag("EnemyShip"))
         {
-            health = health - 15.0f;
+            health = health - 10.0f;
             Debug.Log("Health" + health);
             EnemyShip enemy = collisionInfo.gameObject.GetComponent<EnemyShip>();
             StartCoroutine(enemy.destroyActor(null));

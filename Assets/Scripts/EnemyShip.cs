@@ -35,7 +35,7 @@ public class EnemyShip : MonoBehaviour
 
     private void OnCollisionStay(Collision collisionInfo)
     {
-        if (collisionInfo.gameObject.CompareTag("Bullet"))
+         if (collisionInfo.gameObject.CompareTag("Bullet"))
         {
             StartCoroutine(destroyActor(collisionInfo.gameObject));
         }
